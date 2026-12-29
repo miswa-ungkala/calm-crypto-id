@@ -1,0 +1,20 @@
+name: extract
+on:
+  push:
+    paths: ['calm-crypto-staging.zip']
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o calm-crypto-staging.zip
+          rm calm-crypto-staging.zip .github/workflows/extract.yml
+          rmdir .github/workflows .github 2>/dev/null || true
+          git config user.name 'miswa-ungkala'
+          git config user.email 'miswa-ungkala@users.noreply.github.com'
+          git add -A
+          git commit -m 'Add calm-crypto-id'
+          git push
